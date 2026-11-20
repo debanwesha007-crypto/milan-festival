@@ -12,6 +12,11 @@ https://milan-festival.vercel.app/
 
 https://github.com/debanwesha007-crypto/milan-festival
 
+##Visuals from the build:
+<img width="758" height="1600" alt="image" src="https://github.com/user-attachments/assets/c8aa6b63-adf9-459f-8354-9b3ab1c7f8b3" />
+<img width="1600" height="762" alt="image" src="https://github.com/user-attachments/assets/a73fd44f-2e76-4ca2-adc5-17524f52d66b" />
+
+
 ## Features
 
 - Responsive MILAN 2027 festival homepage
