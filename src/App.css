@@ -1,6 +1,10 @@
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap");
-
 :root {
+  /* Viewport units stop growing past a 1920 x 1080 design size,
+     so zooming out keeps proportions instead of stretching. */
+  --vw: min(1vw, 19.2px);
+  --vh: min(1vh, 10.8px);
+  --page-max: 1920px;
+
   --black: #090909;
   --paper: #f4eee5;
   --red: #ff432f;
@@ -34,7 +38,7 @@ button {
 }
 
 .milan-page {
-  min-height: 100vh;
+  min-height: calc(100 * var(--vh));
   overflow: hidden;
   background: var(--black);
 }
@@ -48,7 +52,7 @@ button {
   left: 0;
   right: 0;
   height: 82px;
-  padding: 0 4.5vw;
+  padding: 0 calc(4.5 * var(--vw));
 
   display: flex;
   align-items: center;
@@ -60,7 +64,7 @@ button {
   align-items: center;
   gap: 10px;
 
-  font-family: "Space Grotesk";
+  font-family: "Space Grotesk", system-ui, sans-serif;
   font-size: 18px;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -105,7 +109,7 @@ button {
 
 .hero {
   position: relative;
-  min-height: 100vh;
+  min-height: calc(100 * var(--vh));
   overflow: hidden;
 
   background:
@@ -170,11 +174,11 @@ button {
 
 .background-type {
   position: absolute;
-  right: -2vw;
-  bottom: -5vw;
+  right: calc(-2 * var(--vw));
+  bottom: calc(-5 * var(--vw));
 
-  font-family: "Space Grotesk";
-  font-size: min(52vw, 800px);
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: min(calc(52 * var(--vw)), 800px);
   font-weight: 700;
   line-height: 0.65;
   letter-spacing: -0.12em;
@@ -186,8 +190,8 @@ button {
 .hero-topline {
   position: absolute;
   top: 115px;
-  left: 8vw;
-  right: 8vw;
+  left: calc(8 * var(--vw));
+  right: calc(8 * var(--vw));
 
   display: flex;
   justify-content: space-between;
@@ -203,7 +207,7 @@ button {
   position: absolute;
   z-index: 10;
 
-  left: 8vw;
+  left: calc(8 * var(--vw));
   top: 23%;
 
   width: 57%;
@@ -229,8 +233,8 @@ button {
 .hero-copy h1 {
   margin: 17px 0 0;
 
-  font-family: "Space Grotesk";
-  font-size: clamp(105px, 14vw, 225px);
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: clamp(105px, calc(14 * var(--vw)), 225px);
   font-weight: 700;
 
   line-height: 0.72;
@@ -262,8 +266,8 @@ button {
   display: flex;
   flex-direction: column;
 
-  font-family: "Space Grotesk";
-  font-size: clamp(34px, 4vw, 58px);
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: clamp(34px, calc(4 * var(--vw)), 58px);
 
   line-height: 0.83;
   letter-spacing: -0.06em;
@@ -319,7 +323,7 @@ button {
 .hash {
   color: #b0a8a2;
 
-  font-family: "Space Grotesk";
+  font-family: "Space Grotesk", system-ui, sans-serif;
   font-size: 11px;
   letter-spacing: 0.08em;
 }
@@ -333,7 +337,7 @@ button {
   top: 11%;
   right: 11%;
 
-  width: min(345px, 27vw);
+  width: min(345px, calc(27 * var(--vw)));
 
   transform-origin: center;
 
@@ -380,7 +384,7 @@ button {
 }
 
 .poster-label span {
-  font-family: "Space Grotesk";
+  font-family: "Space Grotesk", system-ui, sans-serif;
   font-size: 21px;
   font-weight: 700;
 }
@@ -415,8 +419,8 @@ button {
   position: absolute;
   z-index: 12;
 
-  left: 5vw;
-  right: 5vw;
+  left: calc(5 * var(--vw));
+  right: calc(5 * var(--vw));
   bottom: 28px;
 
   padding-top: 15px;
@@ -435,7 +439,7 @@ button {
 }
 
 .hero-footer strong {
-  font-family: "Space Grotesk";
+  font-family: "Space Grotesk", system-ui, sans-serif;
   font-size: 17px;
 }
 
@@ -456,7 +460,7 @@ button {
 /* ================= EVENTS ================= */
 
 .events-section {
-  padding: 140px 8vw;
+  padding: 140px calc(8 * var(--vw));
 
   background:
     linear-gradient(
@@ -487,9 +491,9 @@ button {
 .section-intro h2 {
   margin: 20px 0 0;
 
-  font-family: "Space Grotesk";
+  font-family: "Space Grotesk", system-ui, sans-serif;
 
-  font-size: clamp(70px, 9vw, 135px);
+  font-size: clamp(70px, calc(9 * var(--vw)), 135px);
 
   line-height: 0.75;
   letter-spacing: -0.09em;
@@ -606,7 +610,7 @@ button {
 
   color: rgba(255, 255, 255, 0.72);
 
-  font-family: "Space Grotesk";
+  font-family: "Space Grotesk", system-ui, sans-serif;
 
   font-size: 9px;
 
@@ -640,9 +644,9 @@ button {
 
   color: var(--paper);
 
-  font-family: "Space Grotesk";
+  font-family: "Space Grotesk", system-ui, sans-serif;
 
-  font-size: clamp(23px, 2.3vw, 34px);
+  font-size: clamp(23px, calc(2.3 * var(--vw)), 34px);
 
   line-height: 0.9;
 
@@ -687,9 +691,9 @@ button {
 /* ================= SHOWS ================= */
 
 .shows-section {
-  min-height: 75vh;
+  min-height: calc(75 * var(--vh));
 
-  padding: 130px 8vw;
+  padding: 130px calc(8 * var(--vw));
 
   display: grid;
 
@@ -705,9 +709,9 @@ button {
 .shows-copy h2 {
   margin: 25px 0 0;
 
-  font-family: "Space Grotesk";
+  font-family: "Space Grotesk", system-ui, sans-serif;
 
-  font-size: clamp(75px, 10vw, 145px);
+  font-size: clamp(75px, calc(10 * var(--vw)), 145px);
 
   line-height: 0.73;
 
@@ -756,7 +760,7 @@ button {
   right: -30px;
   bottom: 20px;
 
-  font-family: "Space Grotesk";
+  font-family: "Space Grotesk", system-ui, sans-serif;
   font-size: 150px;
   font-weight: 700;
 
@@ -790,9 +794,9 @@ button {
 .shows-card-center strong {
   margin-top: 10px;
 
-  font-family: "Space Grotesk";
+  font-family: "Space Grotesk", system-ui, sans-serif;
 
-  font-size: clamp(55px, 7vw, 100px);
+  font-size: clamp(55px, calc(7 * var(--vw)), 100px);
 
   line-height: 0.78;
 
@@ -812,7 +816,7 @@ button {
 /* ================= SCHEDULE ================= */
 
 .schedule-section {
-  padding: 140px 8vw;
+  padding: 140px calc(8 * var(--vw));
 
   background:
     linear-gradient(
@@ -835,9 +839,9 @@ button {
 .schedule-heading h2 {
   margin: 20px 0 0;
 
-  font-family: "Space Grotesk";
+  font-family: "Space Grotesk", system-ui, sans-serif;
 
-  font-size: clamp(70px, 9vw, 130px);
+  font-size: clamp(70px, calc(9 * var(--vw)), 130px);
 
   line-height: 0.75;
 
@@ -908,9 +912,9 @@ button {
 .day-card strong {
   margin-top: 45px;
 
-  font-family: "Space Grotesk";
+  font-family: "Space Grotesk", system-ui, sans-serif;
 
-  font-size: clamp(70px, 7vw, 105px);
+  font-size: clamp(70px, calc(7 * var(--vw)), 105px);
 
   line-height: 0.7;
 
@@ -932,7 +936,7 @@ button {
 .day-card p {
   margin: 0 0 6px;
 
-  font-family: "Space Grotesk";
+  font-family: "Space Grotesk", system-ui, sans-serif;
 
   font-size: 13px;
 
@@ -979,7 +983,7 @@ button {
 }
 
 .schedule-note strong {
-  font-family: "Space Grotesk";
+  font-family: "Space Grotesk", system-ui, sans-serif;
 
   font-size: 13px;
 }
@@ -995,7 +999,7 @@ button {
 /* ================= GALLERY ================= */
 
 .gallery-section {
-  padding: 140px 8vw;
+  padding: 140px calc(8 * var(--vw));
 
   background: #090909;
 }
@@ -1013,9 +1017,9 @@ button {
 .gallery-heading h2 {
   margin: 20px 0 0;
 
-  font-family: "Space Grotesk";
+  font-family: "Space Grotesk", system-ui, sans-serif;
 
-  font-size: clamp(70px, 9vw, 130px);
+  font-size: clamp(70px, calc(9 * var(--vw)), 130px);
 
   line-height: 0.75;
 
@@ -1109,7 +1113,7 @@ button {
 
   color: var(--paper);
 
-  font-family: "Space Grotesk";
+  font-family: "Space Grotesk", system-ui, sans-serif;
 
   font-size: 12px;
   font-weight: 600;
@@ -1138,7 +1142,7 @@ button {
 .gallery-bottom strong {
   color: var(--red);
 
-  font-family: "Space Grotesk";
+  font-family: "Space Grotesk", system-ui, sans-serif;
 
   font-size: 10px;
 }
@@ -1150,7 +1154,7 @@ button {
 
   min-height: 720px;
 
-  padding: 100px 8vw 45px;
+  padding: 100px calc(8 * var(--vw)) 45px;
 
   display: flex;
   flex-direction: column;
@@ -1165,12 +1169,12 @@ button {
 .register-bg {
   position: absolute;
 
-  right: -5vw;
-  bottom: -5vw;
+  right: calc(-5 * var(--vw));
+  bottom: calc(-5 * var(--vw));
 
-  font-family: "Space Grotesk";
+  font-family: "Space Grotesk", system-ui, sans-serif;
 
-  font-size: min(35vw, 520px);
+  font-size: min(calc(35 * var(--vw)), 520px);
 
   font-weight: 700;
 
@@ -1224,9 +1228,9 @@ button {
 .register-content h2 {
   margin: 0;
 
-  font-family: "Space Grotesk";
+  font-family: "Space Grotesk", system-ui, sans-serif;
 
-  font-size: clamp(70px, 10vw, 150px);
+  font-size: clamp(70px, calc(10 * var(--vw)), 150px);
 
   line-height: 0.75;
 
@@ -1268,7 +1272,7 @@ button {
 
   color: #160605;
 
-  font-family: "Space Grotesk";
+  font-family: "Space Grotesk", system-ui, sans-serif;
 
   font-size: 10px;
 
@@ -1313,13 +1317,13 @@ button {
 .register-footer strong {
   color: var(--paper);
 
-  font-family: "Space Grotesk";
+  font-family: "Space Grotesk", system-ui, sans-serif;
 }
 
 /* ================= FOOTER ================= */
 
 .milan-footer {
-  padding: 110px 8vw 30px;
+  padding: 110px calc(8 * var(--vw)) 30px;
 
   background: #090909;
 
@@ -1347,9 +1351,9 @@ button {
 .footer-brand h2 {
   margin: 0;
 
-  font-family: "Space Grotesk";
+  font-family: "Space Grotesk", system-ui, sans-serif;
 
-  font-size: clamp(65px, 8vw, 120px);
+  font-size: clamp(65px, calc(8 * var(--vw)), 120px);
 
   line-height: 0.78;
 
@@ -1407,7 +1411,7 @@ button {
 
   color: #b8b1ab;
 
-  font-family: "Space Grotesk";
+  font-family: "Space Grotesk", system-ui, sans-serif;
 
   font-size: 13px;
 
@@ -1447,7 +1451,7 @@ button {
 .footer-bottom strong {
   color: var(--red);
 
-  font-family: "Space Grotesk";
+  font-family: "Space Grotesk", system-ui, sans-serif;
 
   font-size: 10px;
 }
@@ -1490,7 +1494,7 @@ button {
 
   color: var(--paper);
 
-  font-family: "Space Grotesk";
+  font-family: "Space Grotesk", system-ui, sans-serif;
   font-size: 28px;
 
   cursor: pointer;
@@ -1531,7 +1535,7 @@ button {
   position: relative;
   z-index: 3;
 
-  padding: 130px 7vw 70px;
+  padding: 130px calc(7 * var(--vw)) 70px;
 
   display: flex;
   flex-direction: column;
@@ -1551,9 +1555,9 @@ button {
 .experience-content h2 {
   margin: 0;
 
-  font-family: "Space Grotesk";
+  font-family: "Space Grotesk", system-ui, sans-serif;
 
-  font-size: clamp(70px, 9vw, 150px);
+  font-size: clamp(70px, calc(9 * var(--vw)), 150px);
 
   line-height: 0.75;
 
@@ -1565,7 +1569,7 @@ button {
 
   color: var(--red);
 
-  font-family: "Space Grotesk";
+  font-family: "Space Grotesk", system-ui, sans-serif;
 
   font-size: 16px;
 
@@ -1615,13 +1619,13 @@ button {
 .experience-events small {
   color: var(--red);
 
-  font-family: "Space Grotesk";
+  font-family: "Space Grotesk", system-ui, sans-serif;
 
   font-size: 9px;
 }
 
 .experience-events strong {
-  font-family: "Space Grotesk";
+  font-family: "Space Grotesk", system-ui, sans-serif;
 
   font-size: 14px;
 }
@@ -1706,7 +1710,7 @@ button {
 .experience-media-overlay strong {
   margin-top: 5px;
 
-  font-family: "Space Grotesk";
+  font-family: "Space Grotesk", system-ui, sans-serif;
 
   font-size: 45px;
 
@@ -1732,7 +1736,7 @@ button {
   }
 
   .hero-copy {
-    left: 6vw;
+    left: calc(6 * var(--vw));
     top: 23%;
     width: 70%;
   }
@@ -1794,22 +1798,22 @@ button {
   }
 
   .experience-content {
-    min-height: 70vh;
-    padding: 110px 7vw 50px;
+    min-height: calc(70 * var(--vh));
+    padding: 110px calc(7 * var(--vw)) 50px;
   }
 
   .experience-content h2 {
-    font-size: 18vw;
+    font-size: calc(18 * var(--vw));
   }
 
   .experience-media {
-    height: 55vh;
+    height: calc(55 * var(--vh));
   }
 }
 
 @media (max-width: 600px) {
   .navbar {
-    padding: 0 6vw;
+    padding: 0 calc(6 * var(--vw));
   }
 
   .hero {
@@ -1817,8 +1821,8 @@ button {
   }
 
   .hero-topline {
-    left: 6vw;
-    right: 6vw;
+    left: calc(6 * var(--vw));
+    right: calc(6 * var(--vw));
   }
 
   .hero-topline span:last-child {
@@ -1831,7 +1835,7 @@ button {
   }
 
   .hero-copy h1 {
-    font-size: 23vw;
+    font-size: calc(23 * var(--vw));
   }
 
   .hero-statement {
@@ -1869,7 +1873,7 @@ button {
   .shows-section {
     grid-template-columns: 1fr;
 
-    padding: 100px 7vw;
+    padding: 100px calc(7 * var(--vw));
   }
 
   .schedule-days {
@@ -1887,7 +1891,7 @@ button {
   }
 
   .gallery-section {
-    padding: 100px 6vw;
+    padding: 100px calc(6 * var(--vw));
   }
 
   .gallery-grid {
@@ -1909,11 +1913,11 @@ button {
   .register-section {
     min-height: 650px;
 
-    padding: 80px 6vw 30px;
+    padding: 80px calc(6 * var(--vw)) 30px;
   }
 
   .register-content h2 {
-    font-size: clamp(58px, 16vw, 90px);
+    font-size: clamp(58px, calc(16 * var(--vw)), 90px);
   }
 
   .register-copy {
@@ -1927,7 +1931,7 @@ button {
   }
 
   .milan-footer {
-    padding: 80px 6vw 25px;
+    padding: 80px calc(6 * var(--vw)) 25px;
   }
 
   .footer-brand img {
@@ -1935,7 +1939,7 @@ button {
   }
 
   .footer-brand h2 {
-    font-size: 18vw;
+    font-size: calc(18 * var(--vw));
   }
 
   .footer-links {
@@ -1965,11 +1969,11 @@ button {
   }
 
   .experience-content {
-    padding: 100px 7vw 45px;
+    padding: 100px calc(7 * var(--vw)) 45px;
   }
 
   .experience-content h2 {
-    font-size: 20vw;
+    font-size: calc(20 * var(--vw));
   }
 
   .experience-tagline {
@@ -1986,7 +1990,7 @@ button {
   }
 
   .experience-media {
-    height: 50vh;
+    height: calc(50 * var(--vh));
     min-height: 320px;
   }
 
@@ -2042,7 +2046,7 @@ body {
 /* ---------- HERO UPGRADE ---------- */
 
 .hero {
-  min-height: 100svh;
+  min-height: calc(100 * var(--vh));
   border-bottom: 1px solid rgba(244, 238, 229, 0.12);
 }
 
@@ -2050,13 +2054,13 @@ body {
   content: "MILAN / 27";
 
   position: absolute;
-  left: 8vw;
+  left: calc(8 * var(--vw));
   bottom: 115px;
 
   color: rgba(244, 238, 229, 0.025);
 
-  font-family: "Space Grotesk";
-  font-size: clamp(90px, 13vw, 210px);
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: clamp(90px, calc(13 * var(--vw)), 210px);
   font-weight: 700;
   line-height: 0.7;
   letter-spacing: -0.1em;
@@ -2144,8 +2148,8 @@ body {
   content: "";
 
   position: absolute;
-  left: 8vw;
-  right: 8vw;
+  left: calc(8 * var(--vw));
+  right: calc(8 * var(--vw));
   top: 0;
 
   height: 1px;
@@ -2180,7 +2184,7 @@ body {
 
   color: rgba(255, 67, 47, 0.08);
 
-  font-family: "Space Grotesk";
+  font-family: "Space Grotesk", system-ui, sans-serif;
   font-size: 0.7em;
   line-height: 1;
 }
@@ -2289,7 +2293,7 @@ body {
 
 .shows-section {
   position: relative;
-  min-height: 85vh;
+  min-height: calc(85 * var(--vh));
   overflow: hidden;
 }
 
@@ -2297,11 +2301,11 @@ body {
   content: "LIVE";
 
   position: absolute;
-  right: -2vw;
-  bottom: -10vw;
+  right: calc(-2 * var(--vw));
+  bottom: calc(-10 * var(--vw));
 
-  font-family: "Space Grotesk";
-  font-size: min(42vw, 650px);
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: min(calc(42 * var(--vw)), 650px);
   font-weight: 700;
   line-height: 0.7;
 
@@ -2346,7 +2350,7 @@ body {
 
   color: rgba(255, 67, 47, 0.12);
 
-  font-family: "Space Grotesk";
+  font-family: "Space Grotesk", system-ui, sans-serif;
   font-size: 100px;
   font-weight: 700;
 
@@ -2487,11 +2491,11 @@ body {
 
   position: absolute;
 
-  right: -2vw;
+  right: calc(-2 * var(--vw));
   top: 30px;
 
-  font-family: "Space Grotesk";
-  font-size: min(30vw, 480px);
+  font-family: "Space Grotesk", system-ui, sans-serif;
+  font-size: min(calc(30 * var(--vw)), 480px);
   font-weight: 700;
 
   line-height: 0.7;
@@ -2667,7 +2671,7 @@ body {
 .events-section {
   position: relative;
   overflow: hidden;
-  padding: 150px 5vw 180px;
+  padding: 150px calc(5 * var(--vw)) 180px;
   background:
     radial-gradient(circle at 15% 20%, rgba(255, 67, 47, 0.08), transparent 30%),
     #090909;
@@ -2677,9 +2681,9 @@ body {
   content: "MILAN";
   position: absolute;
   top: 90px;
-  right: -4vw;
+  right: calc(-4 * var(--vw));
   font-family: "Space Grotesk", sans-serif;
-  font-size: clamp(10rem, 25vw, 30rem);
+  font-size: clamp(10rem, calc(25 * var(--vw)), 30rem);
   font-weight: 700;
   line-height: 0.75;
   letter-spacing: -0.08em;
@@ -2699,7 +2703,7 @@ body {
 
 .section-intro h2 {
   margin: 10px 0 0;
-  font-size: clamp(4rem, 8vw, 9rem);
+  font-size: clamp(4rem, calc(8 * var(--vw)), 9rem);
   line-height: 0.82;
   letter-spacing: -0.075em;
 }
@@ -2847,7 +2851,7 @@ body {
 .category-content h3 {
   margin: 0;
   font-family: "Space Grotesk", sans-serif;
-  font-size: clamp(1.4rem, 2.4vw, 3rem);
+  font-size: clamp(1.4rem, calc(2.4 * var(--vw)), 3rem);
   line-height: 0.9;
   letter-spacing: -0.055em;
 }
@@ -2885,7 +2889,7 @@ body {
 }
 
 .category-featured .category-content h3 {
-  font-size: clamp(2.5rem, 5vw, 6rem);
+  font-size: clamp(2.5rem, calc(5 * var(--vw)), 6rem);
 }
 
 /* ---------- RESPONSIVE ---------- */
@@ -2933,7 +2937,7 @@ body {
   }
 
   .section-intro h2 {
-    font-size: clamp(3.5rem, 17vw, 6rem);
+    font-size: clamp(3.5rem, calc(17 * var(--vw)), 6rem);
     margin-bottom: 35px;
   }
 
@@ -2967,11 +2971,11 @@ body {
 
 .shows-section {
   position: relative;
-  min-height: 100vh;
-  padding: 160px 5vw;
+  min-height: calc(100 * var(--vh));
+  padding: 160px calc(5 * var(--vw));
   display: grid;
   grid-template-columns: 0.8fr 1.2fr;
-  gap: 7vw;
+  gap: calc(7 * var(--vw));
   align-items: center;
   overflow: hidden;
   background: #0b0b0b;
@@ -2981,10 +2985,10 @@ body {
 .shows-section::before {
   content: "STAGE";
   position: absolute;
-  left: -2vw;
-  bottom: -5vw;
+  left: calc(-2 * var(--vw));
+  bottom: calc(-5 * var(--vw));
   font-family: "Space Grotesk", sans-serif;
-  font-size: clamp(12rem, 30vw, 34rem);
+  font-size: clamp(12rem, calc(30 * var(--vw)), 34rem);
   font-weight: 700;
   line-height: 0.7;
   letter-spacing: -0.09em;
@@ -3000,7 +3004,7 @@ body {
 .shows-copy h2 {
   margin: 18px 0 35px;
   font-family: "Space Grotesk", sans-serif;
-  font-size: clamp(5rem, 10vw, 11rem);
+  font-size: clamp(5rem, calc(10 * var(--vw)), 11rem);
   line-height: 0.78;
   letter-spacing: -0.085em;
 }
@@ -3097,7 +3101,7 @@ body {
 .shows-card-center strong {
   display: block;
   font-family: "Space Grotesk", sans-serif;
-  font-size: clamp(5rem, 9vw, 10rem);
+  font-size: clamp(5rem, calc(9 * var(--vw)), 10rem);
   line-height: 0.76;
   letter-spacing: -0.085em;
   color: var(--paper);
@@ -3135,11 +3139,11 @@ body {
   .shows-section {
     grid-template-columns: 1fr;
     min-height: auto;
-    padding: 120px 5vw;
+    padding: 120px calc(5 * var(--vw));
   }
 
   .shows-copy h2 {
-    font-size: clamp(5rem, 18vw, 9rem);
+    font-size: clamp(5rem, calc(18 * var(--vw)), 9rem);
   }
 
   .shows-card {
@@ -3171,7 +3175,7 @@ body {
 
 .gallery-section {
   position: relative;
-  padding: 160px 5vw 120px;
+  padding: 160px calc(5 * var(--vw)) 120px;
   overflow: hidden;
   background: #f4eee5;
   color: #090909;
@@ -3181,9 +3185,9 @@ body {
   content: "2026";
   position: absolute;
   top: 40px;
-  right: -3vw;
+  right: calc(-3 * var(--vw));
   font-family: "Space Grotesk", sans-serif;
-  font-size: clamp(12rem, 30vw, 32rem);
+  font-size: clamp(12rem, calc(30 * var(--vw)), 32rem);
   font-weight: 700;
   line-height: 0.7;
   letter-spacing: -0.1em;
@@ -3204,7 +3208,7 @@ body {
 .gallery-heading h2 {
   margin: 15px 0 0;
   font-family: "Space Grotesk", sans-serif;
-  font-size: clamp(4rem, 8vw, 9rem);
+  font-size: clamp(4rem, calc(8 * var(--vw)), 9rem);
   line-height: 0.8;
   letter-spacing: -0.08em;
 }
@@ -3375,7 +3379,7 @@ body {
   }
 
   .gallery-heading h2 {
-    font-size: clamp(3.5rem, 17vw, 6rem);
+    font-size: clamp(3.5rem, calc(17 * var(--vw)), 6rem);
     margin-bottom: 30px;
   }
 
@@ -3420,10 +3424,10 @@ body {
 .category-experience::before {
   content: "MILAN";
   position: absolute;
-  left: -2vw;
-  bottom: -7vw;
+  left: calc(-2 * var(--vw));
+  bottom: calc(-7 * var(--vw));
   font-family: "Space Grotesk", sans-serif;
-  font-size: clamp(14rem, 32vw, 38rem);
+  font-size: clamp(14rem, calc(32 * var(--vw)), 38rem);
   font-weight: 700;
   line-height: 0.7;
   letter-spacing: -0.1em;
@@ -3489,7 +3493,7 @@ body {
   display: flex;
   flex-direction: column;
   justify-content: center;
-  padding: 100px 7vw;
+  padding: 100px calc(7 * var(--vw));
 }
 
 .experience-eyebrow {
@@ -3503,7 +3507,7 @@ body {
 .experience-content h2 {
   margin: 0;
   font-family: "Space Grotesk", sans-serif;
-  font-size: clamp(4rem, 8vw, 9rem);
+  font-size: clamp(4rem, calc(8 * var(--vw)), 9rem);
   line-height: 0.78;
   letter-spacing: -0.08em;
 }
@@ -3615,7 +3619,7 @@ body {
 
 .experience-media-overlay strong {
   font-family: "Space Grotesk", sans-serif;
-  font-size: clamp(3rem, 7vw, 7rem);
+  font-size: clamp(3rem, calc(7 * var(--vw)), 7rem);
   line-height: 0.7;
   letter-spacing: -0.08em;
 }
@@ -3629,17 +3633,17 @@ body {
   }
 
   .experience-media {
-    height: 45vh;
+    height: calc(45 * var(--vh));
     min-height: 300px;
   }
 
   .experience-content {
-    min-height: 55vh;
+    min-height: calc(55 * var(--vh));
     padding: 100px 25px 60px;
   }
 
   .experience-content h2 {
-    font-size: clamp(4rem, 17vw, 7rem);
+    font-size: clamp(4rem, calc(17 * var(--vw)), 7rem);
   }
 
   .experience-number {
@@ -3705,7 +3709,7 @@ body {
   position: relative;
   z-index: 4;
   font-family: "Space Grotesk", sans-serif;
-  font-size: clamp(7rem, 17vw, 19rem);
+  font-size: clamp(7rem, calc(17 * var(--vw)), 19rem);
   line-height: 0.72;
   letter-spacing: -0.105em;
   margin-left: -0.06em;
@@ -3735,12 +3739,12 @@ body {
 }
 
 .hero-statement strong {
-  font-size: clamp(2rem, 4vw, 4.5rem);
+  font-size: clamp(2rem, calc(4 * var(--vw)), 4.5rem);
 }
 
 .hero-statement em {
   color: var(--red);
-  font-size: clamp(2.8rem, 5vw, 6rem);
+  font-size: clamp(2.8rem, calc(5 * var(--vw)), 6rem);
   font-style: normal;
 }
 
@@ -3821,7 +3825,7 @@ body {
 
 @media (max-width: 700px) {
   .hero-copy h1 {
-    font-size: clamp(4.2rem, 19vw, 7rem);
+    font-size: clamp(4.2rem, calc(19 * var(--vw)), 7rem);
     line-height: 0.88;
   }
 
@@ -3859,21 +3863,21 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 5vw;
+  padding: calc(5 * var(--vw));
   background: rgba(5, 5, 5, 0.94);
   backdrop-filter: blur(18px);
 }
 
 .gallery-viewer-content {
   position: relative;
-  width: min(1100px, 92vw);
-  max-height: 88vh;
+  width: min(1100px, calc(92 * var(--vw)));
+  max-height: calc(88 * var(--vh));
 }
 
 .gallery-viewer-content img {
   display: block;
   width: 100%;
-  max-height: 78vh;
+  max-height: calc(78 * var(--vh));
   object-fit: contain;
   border: 1px solid rgba(255, 255, 255, 0.16);
 }
@@ -3919,7 +3923,7 @@ body {
 
 .gallery-viewer-caption strong {
   font-family: "Space Grotesk", sans-serif;
-  font-size: clamp(24px, 4vw, 48px);
+  font-size: clamp(24px, calc(4 * var(--vw)), 48px);
   letter-spacing: -0.04em;
 }
 
@@ -3963,7 +3967,7 @@ body {
 /* ================= EVENT DIRECTORY ================= */
 
 .events-directory {
-  padding: 8rem 6vw;
+  padding: 8rem calc(6 * var(--vw));
   background: var(--black);
   color: var(--paper);
 }
@@ -4053,7 +4057,7 @@ body {
 .event-card h3 {
   margin: 2rem 0 1rem;
   font-family: "Space Grotesk", sans-serif;
-  font-size: clamp(1.6rem, 3vw, 2.5rem);
+  font-size: clamp(1.6rem, calc(3 * var(--vw)), 2.5rem);
   line-height: 0.95;
   text-transform: uppercase;
 }
@@ -4089,7 +4093,7 @@ body {
 
 @media (max-width: 768px) {
   .events-directory {
-    padding: 5rem 5vw;
+    padding: 5rem calc(5 * var(--vw));
   }
 
   .event-controls {
@@ -4149,7 +4153,7 @@ body {
 .event-modal-content h2 {
   margin: 1rem 0 1.5rem;
   font-family: "Space Grotesk", sans-serif;
-  font-size: clamp(2.5rem, 7vw, 5rem);
+  font-size: clamp(2.5rem, calc(7 * var(--vw)), 5rem);
   line-height: 0.9;
   text-transform: uppercase;
 }
@@ -4360,7 +4364,7 @@ body {
     display: flex;
     flex-direction: column;
 
-    padding: 20px 6vw 28px;
+    padding: 20px calc(6 * var(--vw)) 28px;
 
     background: rgba(9, 9, 9, 0.97);
     border-top: 1px solid rgba(244, 238, 229, 0.12);
@@ -4409,7 +4413,7 @@ video {
 
 .milan-404 {
   position: relative;
-  min-height: 100vh;
+  min-height: calc(100 * var(--vh));
   overflow: hidden;
 
   display: flex;
@@ -4417,7 +4421,7 @@ video {
   align-items: flex-start;
   justify-content: center;
 
-  padding: 8vw;
+  padding: calc(8 * var(--vw));
 
   background:
     radial-gradient(
@@ -4433,11 +4437,11 @@ video {
 .milan-404::before {
   content: "27";
   position: absolute;
-  right: 4vw;
-  bottom: -10vw;
+  right: calc(4 * var(--vw));
+  bottom: calc(-10 * var(--vw));
 
   font-family: "Space Grotesk", sans-serif;
-  font-size: clamp(18rem, 35vw, 42rem);
+  font-size: clamp(18rem, calc(35 * var(--vw)), 42rem);
   font-weight: 700;
   line-height: 0.8;
 
@@ -4451,8 +4455,8 @@ video {
 .milan-404::after {
   content: "";
   position: absolute;
-  width: 32vw;
-  height: 32vw;
+  width: calc(32 * var(--vw));
+  height: calc(32 * var(--vw));
   min-width: 260px;
   min-height: 260px;
 
@@ -4489,7 +4493,7 @@ video {
   margin-left: -8px;
 
   font-family: "Space Grotesk", sans-serif;
-  font-size: clamp(8rem, 20vw, 18rem);
+  font-size: clamp(8rem, calc(20 * var(--vw)), 18rem);
   font-weight: 700;
   line-height: 0.78;
   letter-spacing: -0.08em;
@@ -4508,7 +4512,7 @@ video {
   margin: 30px 0 18px;
 
   font-family: "Space Grotesk", sans-serif;
-  font-size: clamp(2.5rem, 6vw, 6rem);
+  font-size: clamp(2.5rem, calc(6 * var(--vw)), 6rem);
   line-height: 0.9;
   letter-spacing: -0.05em;
 
@@ -4610,28 +4614,28 @@ video {
 
 @media (max-width: 700px) {
   .milan-404 {
-    padding: 28vw 7vw;
+    padding: calc(28 * var(--vw)) calc(7 * var(--vw));
   }
 
   .milan-404::before {
-    right: -20vw;
-    bottom: 5vh;
-    font-size: 80vw;
+    right: calc(-20 * var(--vw));
+    bottom: calc(5 * var(--vh));
+    font-size: calc(80 * var(--vw));
   }
 
   .milan-404::after {
-    width: 70vw;
-    height: 70vw;
-    right: -20vw;
+    width: calc(70 * var(--vw));
+    height: calc(70 * var(--vw));
+    right: calc(-20 * var(--vw));
     top: 25%;
   }
 
   .milan-404-number {
-    font-size: 38vw;
+    font-size: calc(38 * var(--vw));
   }
 
   .milan-404 h1 {
-    font-size: clamp(2.3rem, 11vw, 4rem);
+    font-size: clamp(2.3rem, calc(11 * var(--vw)), 4rem);
   }
 
   .milan-404 > p:not(.eyebrow) {
@@ -4645,5 +4649,409 @@ video {
   .milan-404::after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* =========================================================
+   FINAL LAYOUT, TYPOGRAPHY & ACCESSIBILITY FIXES
+   Kept in one block at the end so it takes priority over the
+   earlier iteration layers above. Visual identity is unchanged:
+   same palette, fonts, poster, copy and structure.
+   ========================================================= */
+
+/* ---------- Hero: normal flow instead of absolute positioning ---------- */
+
+.milan-page .hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr);
+  align-items: center;
+  column-gap: calc(4 * var(--vw));
+  min-height: calc(100 * var(--vh));
+  padding: 132px calc(8 * var(--vw)) 100px;
+}
+
+.milan-page .hero-copy {
+  position: relative;
+  left: auto;
+  top: auto;
+  width: auto;
+  grid-column: 1;
+}
+
+.milan-page .poster-wrap {
+  position: relative;
+  top: auto;
+  right: auto;
+  grid-column: 2;
+  justify-self: center;
+  width: min(345px, 100%, max(220px, calc((calc(100 * var(--vh)) - 220px) * 0.519)));
+}
+
+.milan-page .hero-topline {
+  top: 96px;
+}
+
+/* Headline tracking: tight, but letters no longer touch */
+.milan-page .hero-copy h1 {
+  font-size: clamp(5rem, calc(14 * var(--vw)), 19rem);
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+.milan-page .hero-statement strong,
+.milan-page .hero-statement em {
+  letter-spacing: -0.045em;
+}
+
+.milan-page .hero-description {
+  font-size: 15px;
+}
+
+@media (max-width: 1100px) {
+  .milan-page .vertical-text {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .milan-page .hero {
+    grid-template-columns: 1fr;
+    align-items: start;
+    row-gap: 56px;
+    padding: 150px calc(6 * var(--vw)) 150px;
+  }
+
+  .milan-page .hero-copy,
+  .milan-page .poster-wrap {
+    grid-column: 1;
+  }
+
+  .milan-page .poster-wrap {
+    width: min(300px, calc(72 * var(--vw)));
+    opacity: 1;
+  }
+
+  .milan-page .hero-copy h1 {
+    font-size: clamp(4.5rem, calc(21 * var(--vw)), 10rem);
+  }
+
+  .milan-page .hero-topline span:last-child {
+    display: none;
+  }
+}
+
+/* ---------- Headings: no more colliding letters ---------- */
+
+.milan-page h2,
+.milan-page h3,
+.milan-footer h2,
+.milan-page .shows-card-center strong {
+  letter-spacing: -0.04em;
+}
+
+/* ---------- Category grid: one clean, aligned mosaic ---------- */
+
+.milan-page .category-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: 280px;
+  grid-auto-flow: row;
+  gap: 12px;
+}
+
+.milan-page .category-grid .category-card:nth-child(n) {
+  grid-column: span 1;
+  grid-row: span 1;
+  height: auto !important;
+  margin: 0;
+}
+
+.milan-page .category-grid .category-card:nth-child(1) {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.milan-page .category-grid .category-card:nth-child(4),
+.milan-page .category-grid .category-card:nth-child(9),
+.milan-page .category-grid .category-card:nth-child(10) {
+  grid-column: span 2;
+}
+
+@media (max-width: 1000px) {
+  .milan-page .category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 260px;
+  }
+
+  .milan-page .category-grid .category-card:nth-child(n) {
+    grid-column: span 1;
+    grid-row: span 1;
+  }
+
+  .milan-page .category-grid .category-card:nth-child(1),
+  .milan-page .category-grid .category-card:nth-child(10) {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 650px) {
+  .milan-page .category-grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 240px;
+  }
+
+  .milan-page .category-grid .category-card:nth-child(n) {
+    grid-column: 1;
+  }
+
+  .milan-page .category-grid .category-card:nth-child(1) {
+    grid-row: span 1;
+  }
+}
+
+/* ---------- Readable type: nothing below 11px ---------- */
+
+.hero-topline,
+.vertical-text,
+.poster-label small,
+.hero-footer span,
+.eyebrow,
+.category-number,
+.category-content p,
+.shows-card-top,
+.shows-card-center span,
+.shows-card-bottom,
+.day-card > span,
+.day-card small,
+.day-card div span,
+.schedule-note span,
+.schedule-note small,
+.gallery-bottom,
+.register-top,
+.register-footer,
+.footer-links span,
+.footer-bottom,
+.experience-close span,
+.experience-number,
+.experience-eyebrow,
+.experience-events > span,
+.experience-events small,
+.experience-media-overlay span {
+  font-size: 11px;
+}
+
+.navbar nav a,
+.edition,
+.explore-button,
+.hash,
+.register-kicker,
+.register-button,
+.footer-brand p,
+.gallery-bottom strong,
+.footer-bottom strong,
+.gallery-viewer-caption span {
+  font-size: 12px;
+}
+
+.vertical-text {
+  color: #8a847f;
+}
+
+/* ---------- Registration form: readable and clear on the red block ---------- */
+
+.milan-page .registration-form input::placeholder {
+  color: rgba(12, 11, 13, 0.72);
+  opacity: 1;
+}
+
+.milan-page .registration-form input,
+.milan-page .registration-form select {
+  font-size: 14px;
+  border-color: rgba(12, 11, 13, 0.55);
+}
+
+.milan-page .register-button {
+  background: #0c0b0d;
+  border-color: #0c0b0d;
+  color: var(--paper);
+  padding: 18px 28px;
+}
+
+.milan-page .register-content {
+  padding-bottom: 56px;
+}
+
+.registration-success,
+.registration-error {
+  margin: 0;
+  padding: 12px 14px;
+  background: #0c0b0d;
+  color: var(--paper);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.form-note {
+  margin: 4px 0 0;
+  max-width: 420px;
+  color: rgba(12, 11, 13, 0.78);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ---------- Focus visibility & reduced motion ---------- */
+
+:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 3px;
+}
+
+.register-section :focus-visible {
+  outline-color: #0c0b0d;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Gallery: aligned mosaic ---------- */
+
+.milan-page .gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-auto-rows: 260px;
+  grid-auto-flow: row;
+  gap: 12px;
+}
+
+.milan-page .gallery-grid .gallery-item:nth-child(n) {
+  grid-column: span 5;
+  grid-row: span 1;
+  width: auto;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+}
+
+.milan-page .gallery-grid .gallery-item.gallery-large {
+  grid-column: span 7;
+  grid-row: span 2;
+}
+
+.milan-page .gallery-grid .gallery-item.gallery-wide {
+  grid-column: span 12;
+}
+
+.milan-page .gallery-grid .gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (max-width: 900px) {
+  .milan-page .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 220px;
+  }
+
+  .milan-page .gallery-grid .gallery-item:nth-child(n) {
+    grid-column: span 1;
+  }
+
+  .milan-page .gallery-grid .gallery-item.gallery-large,
+  .milan-page .gallery-grid .gallery-item.gallery-wide {
+    grid-column: span 2;
+    grid-row: span 1;
+  }
+}
+
+@media (max-width: 560px) {
+  .milan-page .gallery-grid {
+    grid-template-columns: 1fr;
+    grid-auto-rows: 200px;
+  }
+
+  .milan-page .gallery-grid .gallery-item:nth-child(n) {
+    grid-column: 1;
+  }
+}
+
+/* ---------- Hero top labels: slightly larger, still quiet ---------- */
+
+.milan-page .hero-topline {
+  font-size: 13px;
+  letter-spacing: 0.16em;
+  color: #9a928d;
+}
+
+@media (max-width: 900px) {
+  .milan-page .hero-topline {
+    font-size: 11px;
+    letter-spacing: 0.14em;
+  }
+}
+
+
+/* =========================================================
+   ZOOM-SAFE PAGE WIDTH
+   Content is centred and capped at --page-max (1920px), so
+   zooming the browser out (e.g. to 25%) shows the same layout
+   scaled down instead of stretching every section.
+   Coloured bands still run edge to edge.
+   ========================================================= */
+
+html,
+body {
+  overflow-x: clip;
+}
+
+.milan-page > section,
+.milan-footer {
+  width: 100%;
+  max-width: var(--page-max);
+  margin-inline: auto;
+}
+
+.milan-page .navbar {
+  max-width: var(--page-max);
+  margin-inline: auto;
+}
+
+/* Full-bleed background bands behind the centred sections.
+   Only needed when the screen is wider than the page. */
+@media (min-width: 1921px) {
+  .milan-page > .shows-section,
+  .milan-page > .gallery-section,
+  .milan-page > .register-section {
+    clip-path: inset(0 -100vmax);
+  }
+
+  .milan-page > .shows-section {
+    box-shadow: 0 0 0 100vmax #0b0b0b;
+  }
+
+  .milan-page > .gallery-section {
+    box-shadow: 0 0 0 100vmax #f4eee5;
+  }
+
+  .milan-page > .register-section {
+    box-shadow: 0 0 0 100vmax #ff432f;
+  }
+}
+
+/* Soft edge so glows never end in a hard line on screens wider than the page */
+@media (min-width: 1921px) {
+  .milan-page > .hero,
+  .milan-page > .events-section {
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 4%, #000 96%, transparent);
   }
 }

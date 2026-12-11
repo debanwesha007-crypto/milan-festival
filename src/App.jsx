@@ -149,6 +149,40 @@ const categoryDetails = {
   },
 };
 
+const u = (id, w) =>
+  `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}&q=80`;
+
+const galleryImages = [
+  {
+    title: "THE CROWD",
+    alt: "Festival crowd",
+    className: "gallery-large",
+    src: u("1492684223066-81342ee5ff30", 1400),
+    thumb: u("1492684223066-81342ee5ff30", 1000),
+  },
+  {
+    title: "LIVE",
+    alt: "Live festival performance",
+    className: "",
+    src: u("1501386761578-eac5c94b800a", 1400),
+    thumb: u("1501386761578-eac5c94b800a", 800),
+  },
+  {
+    title: "NIGHTS",
+    alt: "Festival lights",
+    className: "",
+    src: u("1533174072545-7a4b6ad7a6c3", 1400),
+    thumb: u("1533174072545-7a4b6ad7a6c3", 800),
+  },
+  {
+    title: "THE STAGE",
+    alt: "MILAN stage performance",
+    className: "gallery-wide",
+    src: u("1524368535928-5b5e00ddc76b", 1400),
+    thumb: u("1524368535928-5b5e00ddc76b", 1000),
+  },
+];
+
 function App() {
   const [selectedCategory, setSelectedCategory] = useState(null);
   const [selectedEvent, setSelectedEvent] = useState(null);
@@ -162,6 +196,11 @@ function App() {
   });
 
   const [registrationStatus, setRegistrationStatus] = useState("");
+
+  const updateRegistration = (field, value) => {
+    setRegistration((current) => ({ ...current, [field]: value }));
+    setRegistrationStatus("");
+  };
   const [selectedGalleryImage, setSelectedGalleryImage] = useState(null);
   const [eventSearch, setEventSearch] = useState("");
   const [eventCategory, setEventCategory] = useState("ALL");
@@ -183,6 +222,18 @@ function App() {
     };
   }, []);
 
+  const modalOpen = Boolean(
+    selectedEvent || selectedCategory || selectedGalleryImage
+  );
+
+  useEffect(() => {
+    document.body.style.overflow = modalOpen ? "hidden" : "";
+
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [modalOpen]);
+
   const filteredEvents = useMemo(() => {
     const query = eventSearch.trim().toLowerCase();
 
@@ -203,33 +254,6 @@ function App() {
   const selectedDetails = selectedCategory
     ? categoryDetails[selectedCategory.title]
     : null;
-
-  const isNotFound = window.location.pathname !== "/";
-
-  if (isNotFound) {
-    return (
-      <main className="milan-404">
-        <div className="milan-404-number">404</div>
-
-        <p className="eyebrow">MILAN 2027</p>
-
-        <h1>
-          THIS PAGE
-          <br />
-          <i>DOESN'T EXIST.</i>
-        </h1>
-
-        <p>
-          Looks like you've wandered beyond the festival grounds.
-        </p>
-
-        <a href="/" className="explore-button">
-          BACK TO MILAN
-          <ArrowUpRight size={18} />
-        </a>
-      </main>
-    );
-  }
 
   return (
     <main className="milan-page">
@@ -371,7 +395,8 @@ function App() {
 
           <img
             src="/assets/milan-2027-poster.png"
-            alt="MILAN 2027 poster"
+            alt="MILAN 2027 poster: 18 to 21 February 2027"
+            fetchPriority="high"
           />
 
           <div className="poster-label">
@@ -391,8 +416,8 @@ function App() {
 
         <div className="hero-footer">
           <div>
-            <strong>40+</strong>
-            <span>EVENTS</span>
+            <strong>{String(events.length).padStart(2, "0")}</strong>
+            <span>FEATURED EVENTS</span>
           </div>
 
           <div>
@@ -416,7 +441,7 @@ function App() {
 
       <section className="events-section" id="events">
         <div className="section-intro">
-          <span className="section-number">01 / 06</span>
+          <span className="section-number">01 / 05</span>
 
           <div>
             <p className="eyebrow">THE MILAN EXPERIENCE</p>
@@ -450,14 +475,17 @@ function App() {
               tabIndex={0}
               onKeyDown={(event) => {
                 if (event.key === "Enter" || event.key === " ") {
+                  event.preventDefault();
                   setSelectedCategory(category);
                 }
               }}
             >
               <img
                 src={category.image}
-                alt={category.title}
+                alt=""
                 className="category-image"
+                loading="lazy"
+                decoding="async"
               />
 
               <div className="category-overlay" />
@@ -481,7 +509,7 @@ function App() {
 
       <section className="events-directory" id="event-directory">
         <div className="section-intro">
-          <span className="section-number">02 / 06</span>
+          <span className="section-number">02 / 05</span>
 
           <div>
             <p className="eyebrow">EXPLORE MILAN 2027</p>
@@ -538,6 +566,7 @@ function App() {
                 tabIndex={0}
                 onKeyDown={(e) => {
                   if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
                     setSelectedEvent(event);
                   }
                 }}
@@ -570,7 +599,7 @@ function App() {
 
       <section className="shows-section" id="shows">
         <div className="shows-copy">
-          <span className="eyebrow">02 / THE STAGE</span>
+          <span className="eyebrow">03 / 05 · THE STAGE</span>
 
           <h2>
             THE
@@ -614,7 +643,7 @@ function App() {
 
       <section className="schedule-section" id="schedule">
         <div className="schedule-heading">
-          <span className="section-number">03 / 06</span>
+          <span className="section-number">04 / 05</span>
 
           <div>
             <p className="eyebrow">FOUR DAYS OF MILAN</p>
@@ -697,7 +726,7 @@ function App() {
 
       <section className="gallery-section" id="gallery">
         <div className="gallery-heading">
-          <span className="section-number">04 / 06</span>
+          <span className="section-number">05 / 05</span>
 
           <div>
             <p className="eyebrow">MOMENTS FROM MILAN</p>
@@ -717,69 +746,30 @@ function App() {
         </div>
 
         <div className="gallery-grid">
-          <div
-            className="gallery-item gallery-large"
-            onClick={() =>
-              setSelectedGalleryImage({
-                src: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1400&q=85",
-                title: "THE CROWD",
-              })
-            }
-          >
-            <img
-              src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1400&q=85"
-              alt="Festival crowd"
-            />
-            <span>THE CROWD</span>
-          </div>
-
-          <div
-            className="gallery-item"
-            onClick={() =>
-              setSelectedGalleryImage({
-                src: "https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1000&q=85",
-                title: "LIVE",
-              })
-            }
-          >
-            <img
-              src="https://images.unsplash.com/photo-1501386761578-eac5c94b800a?auto=format&fit=crop&w=1000&q=85"
-              alt="Live festival performance"
-            />
-            <span>LIVE</span>
-          </div>
-
-          <div
-            className="gallery-item"
-            onClick={() =>
-              setSelectedGalleryImage({
-                src: "https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=1000&q=85",
-                title: "NIGHTS",
-              })
-            }
-          >
-            <img
-              src="https://images.unsplash.com/photo-1533174072545-7a4b6ad7a6c3?auto=format&fit=crop&w=1000&q=85"
-              alt="Festival lights"
-            />
-            <span>NIGHTS</span>
-          </div>
-
-          <div
-            className="gallery-item gallery-wide"
-            onClick={() =>
-              setSelectedGalleryImage({
-                src: "https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?auto=format&fit=crop&w=1400&q=85",
-                title: "THE STAGE",
-              })
-            }
-          >
-            <img
-              src="https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b?auto=format&fit=crop&w=1400&q=85"
-              alt="MILAN stage performance"
-            />
-            <span>THE STAGE</span>
-          </div>
+          {galleryImages.map((image) => (
+            <div
+              key={image.title}
+              className={`gallery-item ${image.className}`.trim()}
+              role="button"
+              tabIndex={0}
+              aria-label={`Open photo: ${image.title}`}
+              onClick={() => setSelectedGalleryImage(image)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                  setSelectedGalleryImage(image);
+                }
+              }}
+            >
+              <img
+                src={image.thumb}
+                alt={image.alt}
+                loading="lazy"
+                decoding="async"
+              />
+              <span>{image.title}</span>
+            </div>
+          ))}
         </div>
 
         <div className="gallery-bottom">
@@ -810,6 +800,7 @@ function App() {
 
           <form
             className="registration-form"
+            noValidate
             onSubmit={(e) => {
               e.preventDefault();
 
@@ -822,55 +813,50 @@ function App() {
               }
 
               setRegistrationStatus("success");
+              setRegistration({ name: "", email: "", phone: "", event: "" });
             }}
           >
             <input
               type="text"
+              name="name"
+              autoComplete="name"
               placeholder="YOUR NAME"
+              aria-label="Your name"
               value={registration.name}
-              onChange={(e) =>
-                setRegistration({
-                  ...registration,
-                  name: e.target.value,
-                })
-              }
+              onChange={(e) => updateRegistration("name", e.target.value)}
               required
             />
 
             <input
               type="email"
+              name="email"
+              autoComplete="email"
               placeholder="YOUR EMAIL"
+              aria-label="Your email"
               value={registration.email}
-              onChange={(e) =>
-                setRegistration({
-                  ...registration,
-                  email: e.target.value,
-                })
-              }
+              onChange={(e) => updateRegistration("email", e.target.value)}
               required
             />
 
             <input
               type="tel"
+              name="phone"
+              autoComplete="tel"
+              inputMode="tel"
               placeholder="PHONE NUMBER"
+              aria-label="Phone number"
+              pattern="[0-9+\s\-]{10,15}"
+              title="Enter a valid phone number (10 to 15 digits)"
               value={registration.phone}
-              onChange={(e) =>
-                setRegistration({
-                  ...registration,
-                  phone: e.target.value,
-                })
-              }
+              onChange={(e) => updateRegistration("phone", e.target.value)}
               required
             />
 
             <select
+              name="event"
+              aria-label="Select an event"
               value={registration.event}
-              onChange={(e) =>
-                setRegistration({
-                  ...registration,
-                  event: e.target.value,
-                })
-              }
+              onChange={(e) => updateRegistration("event", e.target.value)}
               required
             >
               <option value="">SELECT EVENT</option>
@@ -887,17 +873,24 @@ function App() {
               <ArrowUpRight size={18} />
             </button>
 
-            {registrationStatus === "success" && (
-              <p className="registration-success">
-                REGISTRATION RECEIVED. SEE YOU AT MILAN 2027.
-              </p>
-            )}
+            <div role="status" aria-live="polite">
+              {registrationStatus === "success" && (
+                <p className="registration-success">
+                  REGISTRATION RECEIVED. SEE YOU AT MILAN 2027.
+                </p>
+              )}
 
-            {registrationStatus === "error" && (
-              <p className="registration-error">
-                PLEASE COMPLETE ALL REQUIRED FIELDS.
-              </p>
-            )}
+              {registrationStatus === "error" && (
+                <p className="registration-error">
+                  PLEASE COMPLETE ALL REQUIRED FIELDS WITH VALID DETAILS.
+                </p>
+              )}
+            </div>
+
+            <p className="form-note">
+              Demo form for this frontend concept. Your details are not stored
+              or sent anywhere.
+            </p>
           </form>
         </div>
 
@@ -968,7 +961,7 @@ function App() {
 
           <span>18—21 FEBRUARY 2027</span>
 
-          <span>DESIGNED &amp; DEVELOPED BY ANWESHA DEB</span>
+          <span>FRONTEND CONCEPT BY ANWESHA DEB</span>
         </div>
       </footer>
 
@@ -977,12 +970,16 @@ function App() {
       {selectedGalleryImage && (
         <motion.div
           className="gallery-viewer"
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedGalleryImage.title}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           onClick={() => setSelectedGalleryImage(null)}
         >
           <button
+            autoFocus
             className="gallery-viewer-close"
             onClick={() => setSelectedGalleryImage(null)}
             aria-label="Close gallery"
@@ -1012,11 +1009,15 @@ function App() {
       {selectedCategory && selectedDetails && (
         <motion.div
           className="category-experience"
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedCategory.title}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
         >
           <button
+            autoFocus
             className="experience-close"
             onClick={() => setSelectedCategory(null)}
             aria-label="Close category experience"
@@ -1089,9 +1090,13 @@ function App() {
         >
           <div
             className="event-modal-content"
+            role="dialog"
+            aria-modal="true"
+            aria-label={selectedEvent.title}
             onClick={(e) => e.stopPropagation()}
           >
             <button
+              autoFocus
               className="event-modal-close"
               onClick={() => setSelectedEvent(null)}
               aria-label="Close event details"
